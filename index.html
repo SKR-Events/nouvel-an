@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouvel an entre copains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Mise en page : une colonne étroite, fiche d'infos puis questionnaire en sections, rappel des infos en pied */
+:root{
+  --paper:#f3f4f7; --card:#ffffff; --ink:#161c28; --muted:#5a6475; --line:#d8dce4;
+  --accent:#1f3a5f; --accent-ink:#ffffff; --brass:#8f7233; --bad:#a3262a; --ok:#1f6b4a;
+  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141c; --card:#171d29; --ink:#e9ecf2; --muted:#9aa4b5; --line:#2a3345;
+    --accent:#8fb0e0; --accent-ink:#0e1522; --brass:#c9a85f; --bad:#ff8b8f; --ok:#6fcf9f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141c; --card:#171d29; --ink:#e9ecf2; --muted:#9aa4b5; --line:#2a3345;
+  --accent:#8fb0e0; --accent-ink:#0e1522; --brass:#c9a85f; --bad:#ff8b8f; --ok:#6fcf9f;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:40px 18px 64px;display:flex;flex-direction:column;gap:24px}
+</style>
+</head>
+<body>
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:#080c1c;color:#f4f1e8;display:flex;align-items:center;justify-content:center;overflow:auto;transition:opacity .6s}
+#intro.out{opacity:0;pointer-events:none}
+#fw{position:absolute;inset:0;width:100%;height:100%}
+.in-wrap{position:relative;z-index:1;width:100%;max-width:640px;padding:28px 18px 84px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.in-k{margin:0;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:#f5d27a;font-weight:600;animation:inUp .8s .2s both}
+.in-year{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(96px,28vw,180px);line-height:1.2;padding:.08em .04em .06em;background:linear-gradient(100deg,#b88a2e 0%,#f8e29a 38%,#fff6cf 50%,#d9a73f 66%,#b88a2e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:yearIn 1.3s .4s cubic-bezier(.2,.8,.2,1) both,shine 5s 1.7s linear infinite}
+.in-sub{margin:0;font-family:var(--font-display);font-size:clamp(26px,7vw,34px);font-weight:600;line-height:1.15;text-wrap:balance;animation:inUp .8s 1s both}
+.in-teaser{margin:0;font-size:17px;max-width:34ch;color:#cbd2e6;text-wrap:balance;animation:inUp .8s 1.2s both}
+.cd{display:flex;gap:10px;animation:inUp .8s 1.4s both}
+.cd div{min-width:66px;border:1px solid rgba(245,210,122,.4);border-radius:12px;padding:10px 6px;background:rgba(255,255,255,.05)}
+.cd b{display:block;font-size:30px;font-variant-numeric:tabular-nums;font-weight:600}
+.cd span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#cbd2e6}
+.in-cap{margin:-8px 0 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#f5d27a;animation:inUp .8s 1.5s both}
+.in-btn{font:inherit;font-weight:700;font-size:18px;background:linear-gradient(180deg,#f8e29a,#d9a73f);color:#1a1402;border:0;border-radius:999px;padding:16px 34px;min-height:56px;cursor:pointer;animation:inUp .8s 1.7s both,pulse 2s 2.6s infinite}
+.in-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.in-btn:disabled{animation:none;opacity:.8}
+.in-tick{position:absolute;left:0;right:0;bottom:0;z-index:1;border-top:1px solid rgba(245,210,122,.25);background:rgba(8,12,28,.7);overflow:hidden;padding:12px 0}
+.in-tick div{display:inline-flex;white-space:nowrap;animation:tick 28s linear infinite}
+.in-tick span{padding:0 22px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#f5d27a;font-weight:600}
+@keyframes inUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes yearIn{from{opacity:0;transform:scale(.6);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,210,122,.5)}50%{box-shadow:0 0 0 16px rgba(245,210,122,0)}}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<section id="intro" aria-label="Bienvenue">
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <div class="in-wrap">
+    <p class="in-k">Jeudi 31 décembre 2026 · Dommery</p>
+    <h1 class="in-year">2027</h1>
+    <p class="in-sub">On enterre 2026 entre copains.</p>
+    <div class="cd" aria-label="Compte à rebours jusqu'à minuit">
+      <div><b id="cd-d">0</b><span>jours</span></div>
+      <div><b id="cd-h">00</b><span>heures</span></div>
+      <div><b id="cd-m">00</b><span>min</span></div>
+      <div><b id="cd-s">00</b><span>sec</span></div>
+    </div>
+    <p class="in-cap">avant minuit</p>
+    <button type="button" class="in-btn" id="intro-go">Entrer dans la fête</button>
+  </div>
+  <div class="in-tick" aria-hidden="true"><div>
+    <span>Jeux à boire</span><span>Pizzas au feu de bois</span><span>Photobooth photo et vidéo</span><span>Dormir sur place</span><span>Rebond le 1er janvier</span><span>Salle des fêtes de Dommery</span><span>Dès 19h</span>
+    <span>Jeux à boire</span><span>Pizzas au feu de bois</span><span>Photobooth photo et vidéo</span><span>Dormir sur place</span><span>Rebond le 1er janvier</span><span>Salle des fêtes de Dommery</span><span>Dès 19h</span>
+  </div></div>
+</section>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+
+<style>
+.head{display:flex;flex-direction:column;gap:8px;padding-top:8px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:600;margin:0}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,8vw,48px);line-height:1.08;margin:0;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.facts{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0}
+.facts div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0;padding-top:0}
+.facts div:last-child{padding-bottom:0}
+.facts dt{color:var(--muted);font-size:14px;font-weight:500;padding-top:2px}
+.facts dd{margin:0;min-width:0}
+.deadline{display:flex;gap:10px;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-weight:600}
+.deadline span{color:var(--brass);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+a{color:var(--accent)}
+@media (max-width:440px){.facts div{grid-template-columns:1fr;gap:2px}}
+</style>
+<header class="head after" hidden>
+  <p class="kicker">Jeudi 31 décembre 2026</p>
+  <h1>Nouvel an entre copains</h1>
+  <p class="lead">Quelques questions pour tout organiser sans courir après tout le monde. Cela prend deux minutes. Commence par ton nom.</p>
+</header>
+
+<style>
+.ticket{padding:0;overflow:hidden;transform:rotate(-.5deg)}
+.tk-top{display:flex;gap:18px;align-items:center;padding:22px 22px 20px}
+.tk-date{flex:none;display:flex;flex-direction:column;align-items:center;line-height:1;border:2px solid var(--brass);border-radius:12px;padding:10px 16px;color:var(--brass)}
+.tk-date .tk-m{font-size:13px;letter-spacing:.2em;font-weight:600}
+.tk-date b{font-family:var(--font-display);font-size:58px;font-weight:600;margin:4px 0 2px;color:var(--ink)}
+.tk-date .tk-y{font-size:13px;letter-spacing:.15em;font-weight:600}
+.tk-main{min-width:0}
+.tk-k{margin:0 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tk-t{margin:0;font-family:var(--font-display);font-size:clamp(24px,6vw,30px);line-height:1.15;font-weight:600;text-wrap:balance}
+.tk-cut{position:relative;border-top:2px dashed var(--line)}
+.tk-cut::before,.tk-cut::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.tk-cut::before{left:-12px}
+.tk-cut::after{right:-12px}
+.tk-list{list-style:none;margin:0;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.tk-list li{display:flex;flex-direction:column;gap:1px}
+.tk-list b{font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--brass)}
+.tk-stub{padding:14px 22px;background:color-mix(in srgb,var(--brass) 12%,var(--card));border-top:1px dashed var(--line);font-weight:600}
+@media (max-width:420px){.tk-top{flex-direction:column;align-items:flex-start}}
+</style>
+<section class="card ticket after" aria-labelledby="infos-haut" hidden>
+  <h2 id="infos-haut" class="vh">Les infos de la soirée</h2>
+  <div class="tk-top">
+    <div class="tk-date" aria-label="31 décembre 2026"><span class="tk-m">DÉC</span><b>31</b><span class="tk-y">2026</span></div>
+    <div class="tk-main">
+      <p class="tk-t">Dès 19h.<br>Avant, si tu as soif.</p>
+    </div>
+  </div>
+  <div class="tk-cut" aria-hidden="true"></div>
+  <ul class="tk-list">
+    <li><b>On se retrouve où ?</b><span>Salle des fêtes de Dommery, 2 Place de l'Église, 08460 Dommery. <a href="https://www.google.com/maps/search/?api=1&amp;query=2+Place+de+l%27Eglise+08460+Dommery" target="_blank" rel="noopener">Voir sur la carte</a></span></li>
+    <li><b>On s'habille comment ?</b><span>BLC, mais un peu beau goss quand même.</span></li>
+    <li><b>On dort où ?</b><span>Dans la salle si tu veux. Ramène ton matelas ou ton sac de couchage.</span></li>
+    <li><b>Qui met la musique ?</b><span>Toi. Le DJ est à la retraite.</span></li>
+    <li><b>On s'amuse comment ?</b><span>Jeux à boire, photobooth photo et vidéo, animations bien alcoolisées et jeux de boissons.</span></li>
+    <li><b>Et le lendemain ?</b><span>Rebond le 1er janvier dans la salle. On finit ce qu'on a commencé.</span></li>
+  </ul>
+  <div class="tk-stub">À rendre rempli avant le jeudi 24 décembre au soir</div>
+</section>
+
+<style>
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+form{display:flex;flex-direction:column;gap:20px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:20px;margin:0;min-width:0;display:flex;flex-direction:column;gap:16px}
+legend{font-family:var(--font-display);font-weight:600;font-size:21px;padding:0 6px;margin-left:-6px}
+.q{display:flex;flex-direction:column;gap:8px;min-width:0}
+.q>label,.q>.ql{font-weight:600}
+.hint{font-weight:400;color:var(--muted);font-size:15px}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+textarea{min-height:92px;resize:vertical}
+input[type=number]{max-width:120px}
+input:focus-visible,textarea:focus-visible,.opt:has(input:focus-visible),button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px 12px;cursor:pointer;min-height:46px;min-width:0}
+.opt input{width:19px;height:19px;accent-color:var(--accent);flex:none;margin:0}
+.opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.row>.q{flex:1 1 200px}
+.req{color:var(--bad)}
+.q[hidden]{display:none}
+.menu{display:flex;flex-direction:column}
+.mrow{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:52px}
+.mrow:last-child{border-bottom:0}
+.mgrp{margin:12px 0 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.mrow input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--muted);border-radius:6px;margin:0;flex:none;display:grid;place-items:center;background:transparent}
+.mrow input:checked{background:var(--accent);border-color:var(--accent)}
+.mrow input:checked::after{content:"";width:6px;height:12px;border:solid var(--accent-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.mrow input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt svg.pz{flex:none;width:40px;height:40px}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:14px 22px;min-height:50px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn:disabled{opacity:.6;cursor:wait}
+.err{color:var(--bad);font-weight:600;margin:0;min-height:1.4em}
+</style>
+<style>
+form[hidden]{display:none}
+.gate{display:flex;flex-direction:column;gap:14px}
+.gate h2{font-family:var(--font-display);font-size:24px;margin:0}
+.gate p{margin:0}
+.gate[hidden],.after[hidden]{display:none}
+#gate{order:-1;margin-top:8px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes glow{from{letter-spacing:.5em;opacity:0}to{letter-spacing:.14em;opacity:1}}
+#gate>.kicker{animation:glow 1.3s cubic-bezier(.2,.7,.2,1) both}
+#gate>h2{animation:rise .8s .35s cubic-bezier(.2,.7,.2,1) both}
+#gate>.gate{animation:rise .8s .6s cubic-bezier(.2,.7,.2,1) both}
+#gate{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.robot{display:flex;align-items:center;gap:14px;font:inherit;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-height:56px;cursor:pointer;text-align:left;width:100%}
+.robot .box{width:26px;height:26px;border:2px solid var(--muted);border-radius:5px;flex:none;display:grid;place-items:center}
+.robot.busy .box{border-color:var(--accent);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:330px}
+.tile{font:inherit;font-size:38px;line-height:1;aspect-ratio:1;background:var(--paper);border:2px solid var(--line);border-radius:8px;cursor:pointer;padding:0;display:grid;place-items:center}
+.tile[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--paper))}
+.gate .verdict{font-family:var(--font-display);font-size:22px;font-weight:600;text-wrap:balance}
+</style>
+<section class="card gate" id="gate" aria-labelledby="gate-title" hidden>
+  <p class="kicker">Nouvel an entre copains</p>
+  <h2 id="gate-title">Vérification de sécurité</h2>
+  <div id="g1" class="gate">
+    <p>Avant de répondre, prouve que tu n'es pas un robot.</p>
+    <button type="button" class="robot" id="robot"><span class="box" aria-hidden="true"></span><span>Je ne suis pas un robot</span></button>
+  </div>
+  <div id="g2" class="gate" hidden>
+    <p><b>Sélectionne toutes les bouteilles de champagne.</b></p>
+    <div class="grid" id="grid" role="group" aria-label="Choix d'images"></div>
+    <p class="err" id="gerr" role="alert"></p>
+    <div><button type="button" class="btn" id="verify">Vérifier</button></div>
+  </div>
+  <div id="g3" class="gate" hidden>
+    <p class="verdict">Tu es en fait un blaireau 🦡 pas un robot, mais tu es le bienvenu.</p>
+    <div><button type="button" class="btn" id="enter">Accéder au questionnaire</button></div>
+  </div>
+</section>
+
+<form id="form" novalidate hidden>
+  <fieldset>
+    <legend>1. Toi</legend>
+    <div class="q">
+      <label for="nom">Prénom et nom <span class="req" aria-hidden="true">*</span></label>
+      <input type="text" id="nom" autocomplete="name" placeholder="Ex : Jules Morlet">
+    </div>
+    <div class="q">
+      <span class="ql" id="l-presence">Seras-tu là ? <span class="req" aria-hidden="true">*</span></span>
+      <div class="opts" role="radiogroup" aria-labelledby="l-presence">
+        <label class="opt"><input type="radio" name="presence" id="p-oui" value="Je viens"> Je viens</label>
+        <label class="opt"><input type="radio" name="presence" id="p-peut" value="Peut-être"> Peut-être, je confirme vite</label>
+        <label class="opt"><input type="radio" name="presence" id="p-non" value="Je ne viens pas"> Je ne viens pas</label>
+      </div>
+    </div>
+    <div class="q">
+      <label for="mail">Adresse e-mail <span class="req" aria-hidden="true">*</span></label>
+      <input type="email" id="mail" autocomplete="email" inputmode="email" placeholder="prenom@exemple.fr">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Ton planning</legend>
+    <div class="q">
+      <span class="ql" id="l-arrivee">Tu arrives à quelle heure ?</span>
+      <div class="opts" role="radiogroup" aria-labelledby="l-arrivee">
+        <label class="opt"><input type="radio" name="arrivee" id="a-tot" value="Avant 19h, pour l'apéro et l'installation"> Avant 19h</label>
+        <label class="opt"><input type="radio" name="arrivee" id="a-19" value="Vers 19h"> Vers 19h</label>
+        <label class="opt"><input type="radio" name="arrivee" id="a-20" value="Vers 20h30"> Vers 20h30</label>
+        <label class="opt"><input type="radio" name="arrivee" id="a-tard" value="Après le dîner"> Après le dîner</label>
+      </div>
+    </div>
+    <div class="q">
+      <span class="ql" id="l-nuit">Tu dors dans la salle ?</span>
+      <div class="opts" role="radiogroup" aria-labelledby="l-nuit">
+        <label class="opt"><input type="radio" name="nuit" id="n-oui" value="Je dors sur place"> Oui, je dors sur place</label>
+        <label class="opt"><input type="radio" name="nuit" id="n-non" value="Je rentre dormir chez moi"> Non, je rentre</label>
+        <label class="opt"><input type="radio" name="nuit" id="n-nsp" value="Pas encore décidé"> Je ne sais pas encore</label>
+      </div>
+      <label class="opt"><input type="checkbox" name="matelas" id="m-apporte" value="J'apporte mon matelas ou mon sac de couchage"> J'apporte mon matelas ou mon sac de couchage</label>
+    </div>
+    <div class="q">
+      <span class="ql" id="l-lendemain">Seras-tu là au rebond ?</span>
+      <div class="opts" role="radiogroup" aria-labelledby="l-lendemain">
+        <label class="opt"><input type="radio" name="lendemain" id="l-oui" value="Je serai là au rebond"> Oui, je serai là</label>
+        <label class="opt"><input type="radio" name="lendemain" id="l-matin" value="Je ne serai pas là au rebond"> Non, je serai parti</label>
+        <label class="opt"><input type="radio" name="lendemain" id="l-nsp" value="Je verrai selon mon état"> Ça dépendra de mon état</label>
+      </div>
+    </div>
+    <div class="q" id="pizza-q" hidden>
+      <span class="ql" id="l-pizza">Quelle pizza au feu de bois te plairait ?</span>
+      <div class="opts" role="radiogroup" aria-labelledby="l-pizza">
+        <label class="opt"><input type="radio" name="pizza" id="pz-marg" value="Margherita"> <svg class="pz" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#d9a45b"/><circle cx="24" cy="24" r="18" fill="#c8382b"/><circle cx="17" cy="18" r="5" fill="#f7f1d6"/><circle cx="31" cy="20" r="5.5" fill="#f7f1d6"/><circle cx="22" cy="31" r="5" fill="#f7f1d6"/><circle cx="33" cy="32" r="3.8" fill="#f7f1d6"/><ellipse cx="25" cy="24" rx="3.4" ry="1.7" transform="rotate(-30 25 24)" fill="#3f8a3f"/><ellipse cx="15" cy="29" rx="3" ry="1.5" transform="rotate(25 15 29)" fill="#3f8a3f"/><ellipse cx="32" cy="12" rx="3" ry="1.5" transform="rotate(60 32 12)" fill="#3f8a3f"/></svg><span>Margherita</span></label>
+        <label class="opt"><input type="radio" name="pizza" id="pz-reine" value="Reine"> <svg class="pz" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#d9a45b"/><circle cx="24" cy="24" r="18" fill="#f1d98c"/><circle cx="15" cy="19" r="4.2" fill="#e98a96"/><circle cx="31" cy="16" r="4.2" fill="#e98a96"/><circle cx="28" cy="31" r="4.2" fill="#e98a96"/><circle cx="16" cy="31" r="3.6" fill="#e98a96"/><circle cx="24" cy="23" r="3.2" fill="#eadfca" stroke="#9c8564" stroke-width="1"/><circle cx="35" cy="25" r="2.8" fill="#eadfca" stroke="#9c8564" stroke-width="1"/><circle cx="21" cy="37" r="2.6" fill="#eadfca" stroke="#9c8564" stroke-width="1"/></svg><span>Reine</span></label>
+        <label class="opt"><input type="radio" name="pizza" id="pz-4f" value="4 fromages"> <svg class="pz" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#d9a45b"/><path d="M24 24V6A18 18 0 0 1 42 24Z" fill="#f7e7a0"/><path d="M24 24H42A18 18 0 0 1 24 42Z" fill="#f1b84f"/><path d="M24 24V42A18 18 0 0 1 6 24Z" fill="#f6f1e2"/><path d="M24 24H6A18 18 0 0 1 24 6Z" fill="#a9c3d9"/><circle cx="13" cy="17" r="1.6" fill="#5f87ad"/><circle cx="18" cy="12" r="1.4" fill="#5f87ad"/><circle cx="12" cy="22" r="1.2" fill="#5f87ad"/></svg><span>4 fromages</span></label>
+        <label class="opt"><input type="radio" name="pizza" id="pz-tout" value="BLC je mange tout"> <svg class="pz" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#d9a45b"/><circle cx="24" cy="24" r="18" fill="#f1d98c"/><circle cx="17" cy="19" r="2.6" fill="#2b2b2b"/><circle cx="31" cy="19" r="2.6" fill="#2b2b2b"/><path d="M14 28Q24 41 34 28Z" fill="#7a2b25"/><path d="M20 32Q24 38 28 32Z" fill="#e98a96"/><circle cx="12" cy="13" r="3" fill="#c8382b"/><circle cx="36" cy="33" r="3" fill="#c8382b"/></svg><span>BLC, je mange tout</span></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Manger et boire</legend>
+    <div class="q">
+      <span class="ql" id="l-menu">Ce que je prends dans le menu <span class="hint">Coche tout ce qui te tente.</span></span>
+      <div class="menu" role="group" aria-labelledby="l-menu">
+        <p class="mgrp">Entrées</p>
+        <label class="mrow"><input type="checkbox" name="menu" id="mn-1" value="Cassolette de saint Jacques et crevettes"><span>Cassolette de saint Jacques et crevettes</span></label>
+        <label class="mrow"><input type="checkbox" name="menu" id="mn-2" value="Velouté de Butternut rôti"><span>Velouté de Butternut rôti</span></label>
+        <p class="mgrp">Plats</p>
+        <label class="mrow"><input type="checkbox" name="menu" id="mn-3" value="Vol-au-vent de volaille"><span>Vol-au-vent de volaille</span></label>
+        <label class="mrow"><input type="checkbox" name="menu" id="mn-4" value="Joue de bœuf braisée au vin rouge"><span>Joue de bœuf braisée au vin rouge</span></label>
+        <p class="mgrp">Pour finir</p>
+        <label class="mrow"><input type="checkbox" name="menu" id="mn-5" value="Soupe à l'oignon"><span>Soupe à l'oignon</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label for="regime">Allergies ou régime alimentaire à prévoir</label>
+      <input type="text" id="regime" placeholder="Ex : végétarien, sans gluten">
+    </div>
+    <div class="q">
+      <span class="ql" id="l-boissons">Tu bois quoi ? <span class="hint">Plusieurs choix possibles, pour ajuster les quantités.</span></span>
+      <div class="opts" role="group" aria-labelledby="l-boissons">
+        <label class="opt"><input type="checkbox" name="boissons" id="b-biere" value="Bière"> Bière</label>
+        <label class="opt"><input type="checkbox" name="boissons" id="b-vin" value="Vin"> Vin</label>
+        <label class="opt"><input type="checkbox" name="boissons" id="b-champ" value="Champagne et bulles"> Champagne et bulles</label>
+        <label class="opt"><input type="checkbox" name="boissons" id="b-spirit" value="Spiritueux et cocktails"> Spiritueux et cocktails</label>
+        <label class="opt"><input type="checkbox" name="boissons" id="b-soft" value="Sans alcool"> Sans alcool</label>
+      </div>
+    </div>
+    <div class="q">
+      <span class="ql" id="l-tireuse">Tireuse à bière</span>
+      <div class="opts" role="radiogroup" aria-labelledby="l-tireuse">
+        <label class="opt"><input type="radio" name="tireuse" id="ti-5" value="Bière à 5°"> Bière à 5°</label>
+        <label class="opt"><input type="radio" name="tireuse" id="ti-78" value="Bière à 7 à 8°"> Bière à 7 à 8°</label>
+        <label class="opt"><input type="radio" name="tireuse" id="ti-non" value="Je n'en bois pas"> Je n'en bois pas</label>
+      </div>
+    </div>
+    <div class="q">
+      <label for="apport">Eh bien maintenant que tu as choisi ce que tu bois, ramène le</label>
+      <textarea id="apport" placeholder="Ex : Rhum, Gin, Vodka, bières rouge lol, etc..."></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Ambiance</legend>
+    <div class="q">
+      <label for="musique">La musique à passer obligatoirement</label>
+      <input type="text" id="musique">
+    </div>
+    <div class="q">
+      <label for="comm">Autre chose à me dire</label>
+      <textarea id="comm"></textarea>
+    </div>
+  </fieldset>
+
+  <p class="err" id="err" role="alert"></p>
+  <button type="submit" class="btn" id="send">Envoyer mes réponses</button>
+</form>
+
+<style>
+.done{display:none;flex-direction:column;gap:14px}
+.done.on{display:flex}
+.done h2{font-family:var(--font-display);font-size:28px;margin:0}
+.done pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0}
+.done .actions{display:flex;gap:10px;flex-wrap:wrap}
+.status{margin:0;font-weight:600}
+.status.ok{color:var(--ok)}
+.status.warn{color:var(--bad)}
+</style>
+<section class="card done" id="done" aria-live="polite">
+  <h2 id="done-title">Merci</h2>
+  <p class="status" id="done-status"></p>
+  <pre id="recap"></pre>
+  <div class="actions">
+    <button type="button" class="btn alt" id="copy">Copier mon récapitulatif</button>
+    <button type="button" class="btn alt" id="edit">Modifier mes réponses</button>
+  </div>
+</section>
+
+<style>
+.foot{display:flex;flex-direction:column;gap:12px}
+.foot h2{font-family:var(--font-display);font-size:22px;margin:0}
+.small{color:var(--muted);font-size:15px;margin:0}
+.fun{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fun li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.fun li:nth-child(odd){transform:rotate(-.4deg)}
+.fun li:nth-child(even){transform:rotate(.4deg)}
+.fun .fe{font-size:26px;line-height:1;width:44px;height:44px;display:grid;place-items:center;background:var(--card);border-radius:50%;border:1px solid var(--line)}
+</style>
+<section class="card foot after" aria-labelledby="infos-bas" hidden>
+  <h2 id="infos-bas">Bref, retiens ça</h2>
+  <ul class="fun" id="fun-list"></ul>
+</section>
+
+<style>
+.res{display:none;flex-direction:column;gap:14px}
+.res.on{display:flex}
+.res h2{font-family:var(--font-display);font-size:26px;margin:0}
+#res-body{display:flex;flex-direction:column;gap:12px}
+.res h3{font-family:var(--font-display);font-size:20px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.br b{font-variant-numeric:tabular-nums}
+.br .t{grid-column:1/3;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.br .t i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.names>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper)}
+.names h4{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:600}
+.names ul,.say ul{margin:0;padding-left:18px}
+.say li{margin:5px 0}
+table.narrow{min-width:0}
+.people{display:flex;flex-direction:column;gap:8px}
+details.person{border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+details.person summary{padding:11px 12px;cursor:pointer;font-weight:600}
+details.person dl{margin:0;padding:0 12px 12px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:5px 10px;font-size:15px}
+details.person dt{color:var(--muted)}
+details.person dd{margin:0;overflow-wrap:anywhere}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tot div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper)}
+.tot b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.tot span{color:var(--muted);font-size:14px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;background:var(--paper)}
+</style>
+<section class="card res" id="res" aria-live="polite">
+  <h2>Réponses reçues</h2>
+  <p class="small" id="res-note">Chargement.</p>
+  <div id="res-body"></div>
+</section>
+
+</div>
+
+<script>
+const FACTS=[
+  ["Quand","Jeudi 31 décembre 2026, dès 19h (ou avant pour ceux qui ont soif)"],
+  ["Où","Salle des fêtes de Dommery, 2 Place de l'Église, 08460 Dommery"],
+  ["Tenue","BLC, mais un peu beau goss quand même"],
+  ["Dormir sur place","Possible dans la salle, pense à ton matelas ou sac de couchage"],
+  ["Musique","Sono avec accès à l'iPad très simple, le DJ est en retraite, à toi de choisir"],
+  ["Animations","Photobooth photo et vidéo, et diverses animations"],
+  ["Le lendemain","Rebond le 1er janvier dans la salle"]
+];
+function renderFacts(id){
+  const dl=document.getElementById(id);
+  FACTS.forEach(([k,v])=>{
+    const d=document.createElement('div');
+    const dt=document.createElement('dt');dt.textContent=k;
+    const dd=document.createElement('dd');
+    if(k==="Où"){
+      dd.append(document.createTextNode(v+" "));
+      const a=document.createElement('a');
+      a.href="https://www.google.com/maps/search/?api=1&query=2+Place+de+l%27Eglise+08460+Dommery";
+      a.target="_blank";a.rel="noopener";a.textContent="Voir sur la carte";
+      dd.append(a);
+    }else dd.textContent=v;
+    d.append(dt,dd);dl.append(d);
+  });
+}
+const FUN=[
+  ["🗓️","Jeudi 31 décembre, on se retrouve dès 19h. Si tu as soif, viens plus tôt."],
+  ["📍","Salle des fêtes de Dommery, 2 Place de l'Église."],
+  ["👔","BLC, mais un peu beau goss quand même. On te voit venir."],
+  ["🛏️","Tu peux dormir sur place. Ramène ton matelas, pas tes excuses."],
+  ["🎧","Sono branchée sur l'iPad. Le DJ est à la retraite, donc le DJ, c'est toi."],
+  ["📸","Jeux à boire, photobooth photo et vidéo, et des animations bien arrosées."],
+  ["🥞","Le lendemain, rebond dans la salle."],
+  ["⏰","Réponds avant le jeudi 24 décembre au soir."]
+];
+(function(){const ul=document.getElementById('fun-list');FUN.forEach(([e,t],i)=>{
+  const li=document.createElement('li');const s=document.createElement('span');s.className='fe';s.textContent=e;s.setAttribute('aria-hidden','true');
+  const p=document.createElement('span');
+  if(i===1){p.append(document.createTextNode(t+" "));const a=document.createElement('a');a.href="https://www.google.com/maps/search/?api=1&query=2+Place+de+l%27Eglise+08460+Dommery";a.target="_blank";a.rel="noopener";a.textContent="Voir sur la carte";p.append(a);}
+  else p.textContent=t;
+  li.append(s,p);ul.append(li);});})();
+
+const $=id=>document.getElementById(id);
+const one=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''};
+const many=n=>[...document.querySelectorAll('input[name="'+n+'"]:checked')].map(e=>e.value);
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'anonyme';
+function collect(){
+  return {
+    nom:$('nom').value.trim(),mail:$('mail').value.trim(),presence:one('presence'),
+    arrivee:one('arrivee'),nuit:one('nuit'),matelas:many('matelas').length>0,lendemain:one('lendemain'),
+    pizza:$('pizza-q').hidden?'':one('pizza'),
+    regime:$('regime').value.trim(),menu:many('menu'),boissons:many('boissons'),tireuse:one('tireuse'),apport:$('apport').value.trim(),
+    musique:$('musique').value.trim(),comm:$('comm').value.trim(),
+    at:new Date().toISOString()
+  };
+}
+function recap(d){
+  const L=[];
+  L.push("Nouvel an à Dommery, réponse de "+d.nom);
+  L.push("E-mail : "+d.mail);
+  L.push("Présence : "+d.presence);
+  if(d.presence==="Je ne viens pas")return L.join("\n");
+  if(d.arrivee)L.push("Arrivée : "+d.arrivee);
+  if(d.nuit)L.push("Nuit : "+d.nuit+(d.matelas?" (j'apporte mon couchage)":""));
+  if(d.lendemain)L.push("Rebond : "+d.lendemain);
+  if(d.pizza)L.push("Pizza au feu de bois : "+d.pizza);
+  if(d.regime)L.push("Allergies ou régime : "+d.regime);
+  if(d.menu.length)L.push("Menu : "+d.menu.join(", "));
+  if(d.tireuse)L.push("Tireuse : "+d.tireuse);
+  if(d.boissons.length)L.push("Boissons : "+d.boissons.join(", "));
+  if(d.apport)L.push("J'apporte : "+d.apport);
+  if(d.musique)L.push("Musique obligatoire : "+d.musique);
+  if(d.comm)L.push("Autre : "+d.comm);
+  return L.join("\n");
+}
+function syncPizza(){$('pizza-q').hidden=one('lendemain')!=="Je serai là au rebond";}
+document.querySelectorAll('input[name="lendemain"]').forEach(r=>r.addEventListener('change',syncPizza));
+const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+const GFURL='https://docs.google.com/forms/d/e/1FAIpQLSeszXyxLdkzxAXWVoqAYJCRGT7l3v4X-57fAIRxjcOSeD8o1g/formResponse';
+const GF={nom:636825577,mail:1171427002,presence:516431792,arrivee:794933580,nuit:188400200,matelas:793139467,lendemain:746440895,pizza:875611093,regime:235932646,boissons:671332072,tireuse:1206115917,apport:582458966,musique:1602736802,comm:1181510480,menu:159484342};
+let lastText="";
+$('form').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const err=$('err');err.textContent='';
+  const d=collect();
+  if(!d.nom){err.textContent="Indique ton prénom et ton nom pour que je sache qui répond.";$('nom').focus();return;}
+  if(!/^\S+@\S+\.\S+$/.test(d.mail)){err.textContent="Indique une adresse e-mail valide.";$('mail').focus();return;}
+  if(!d.presence){err.textContent="Dis-moi si tu viens, même un peut-être.";$('p-oui').focus();return;}
+  const btn=$('send');btn.disabled=true;btn.textContent="Envoi en cours";
+  let saved=false,why='';
+  try{
+    const body=new URLSearchParams();
+    for(const k in GF){
+      let v=d[k];
+      if(Array.isArray(v))v=v.join(', ');
+      else if(typeof v==='boolean')v=v?'Oui':'';
+      body.append('entry.'+GF[k],v==null?'':String(v));
+    }
+    await fetch(GFURL,{method:'POST',mode:'no-cors',body});
+    saved=true;
+  }catch(e){why=String((e&&e.message)||e).slice(0,140);}
+  btn.disabled=false;btn.textContent="Envoyer mes réponses";
+  lastText=recap(d);
+  $('recap').textContent=lastText;
+  $('done-title').textContent="Merci "+d.nom.split(' ')[0];
+  const st=$('done-status');
+  if(saved){st.className='status ok';st.textContent="Tes réponses sont bien enregistrées. Si tu changes d'avis, renvoie le formulaire avec le même nom, ta dernière réponse sera retenue.";}
+  else{st.className='status warn';st.textContent="Je n'ai pas pu enregistrer automatiquement. Copie ton récapitulatif ci-dessous et envoie le moi par message."+(why?" ("+why+")":"");}
+  $('form').style.display='none';
+  $('done').classList.add('on');
+  $('done').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('edit').addEventListener('click',()=>{$('done').classList.remove('on');$('form').style.display='';window.scrollTo({top:0});});
+$('copy').addEventListener('click',async()=>{
+  const b=$('copy');
+  try{await navigator.clipboard.writeText(lastText);b.textContent="Copié";}
+  catch(e){b.textContent="Sélectionne le texte et copie le";}
+  setTimeout(()=>{b.textContent="Copier mon récapitulatif";},2500);
+});
+
+/* Faux captcha avant le questionnaire */
+(function(){
+  const gate=$('gate'),form=$('form');
+  const open=()=>{gate.hidden=true;form.hidden=false;document.querySelectorAll('.after').forEach(e=>{e.hidden=false;});fxStop();};
+  /* Animation d'accueil : bulles de champagne qui montent, confettis à la réussite */
+  const cv=$('fx'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,ps=[],raf=0,on=false;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);}
+  function bubble(init){return {t:'b',x:Math.random()*W,y:init?Math.random()*H:H+10,r:2+Math.random()*5,v:.3+Math.random()*.8,p:Math.random()*6,a:.15+Math.random()*.35};}
+  function conf(cols){return {t:'c',x:W/2+(Math.random()-.5)*80,y:H*.4,vx:(Math.random()-.5)*10,vy:-5-Math.random()*8,w:6+Math.random()*5,h:3+Math.random()*4,rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:1,c:cols[Math.floor(Math.random()*cols.length)]};}
+  function frame(){
+    cx.clearRect(0,0,W,H);const cb=css('--brass')||'#8f7233';
+    ps.forEach(p=>{
+      if(p.t==='b'){p.y-=p.v;p.p+=.03;cx.globalAlpha=p.a;cx.strokeStyle=cb;cx.lineWidth=1.2;cx.beginPath();cx.arc(p.x+Math.sin(p.p)*12,p.y,p.r,0,7);cx.stroke();if(p.y<-10)Object.assign(p,bubble(false));}
+      else{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=.008;cx.globalAlpha=Math.max(p.life,0);cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();}
+    });
+    cx.globalAlpha=1;ps=ps.filter(p=>p.t==='b'||p.life>0);
+    if(ps.length)raf=requestAnimationFrame(frame);else{raf=0;cx.clearRect(0,0,W,H);}
+  }
+  function run(){if(!raf)raf=requestAnimationFrame(frame);}
+  function fxStart(){if(reduce)return;on=true;size();ps=[];for(let i=0;i<38;i++)ps.push(bubble(true));run();}
+  function fxStop(){on=false;ps=ps.filter(p=>p.t==='c');run();}
+  function fxBurst(){if(reduce)return;if(!W)size();const cols=[css('--brass')||'#8f7233',css('--accent')||'#1f3a5f','#ffffff'];for(let i=0;i<110;i++)ps.push(conf(cols));run();}
+  addEventListener('resize',()=>{if(on)size();});
+  
+  window.__enterGate=()=>{gate.hidden=false;fxStart();};
+  const TILES=[["🍾","bouteille de champagne"],["🍾","bouteille de champagne"],["🍾","bouteille de champagne"],["🍺","chope de bière"],["🍷","verre de vin"],["🥤","gobelet"],["🍕","part de pizza"],["🧊","glaçon"],["🎈","ballon"],["🎩","chapeau"],["🍋","citron"],["🥂","coupes"]];
+  function build(){
+    const grid=$('grid');grid.textContent='';$('gerr').textContent='';
+    const pool=TILES.slice().sort(()=>Math.random()-.5);
+    const champ=TILES.filter(t=>t[0]==="🍾").slice(0,3+Math.floor(Math.random()*2));
+    const others=pool.filter(t=>t[0]!=="🍾").slice(0,9-champ.length);
+    champ.concat(others).sort(()=>Math.random()-.5).forEach(([e,l])=>{
+      const b=document.createElement('button');b.type='button';b.className='tile';
+      b.textContent=e;b.setAttribute('aria-label',l);b.setAttribute('aria-pressed','false');b.dataset.ok=e==="🍾"?'1':'0';
+      b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true'));
+      grid.append(b);
+    });
+  }
+  $('robot').addEventListener('click',()=>{
+    const r=$('robot');if(r.classList.contains('busy'))return;
+    r.classList.add('busy');
+    setTimeout(()=>{r.classList.remove('busy');$('g1').hidden=true;build();$('g2').hidden=false;},1100);
+  });
+  $('verify').addEventListener('click',()=>{
+    const tiles=[...document.querySelectorAll('.tile')];
+    const good=tiles.every(t=>(t.getAttribute('aria-pressed')==='true')===(t.dataset.ok==='1'));
+    if(!good){$('gerr').textContent="Raté. Un robot ferait mieux. Réessaie avec une nouvelle grille.";build();return;}
+    $('g2').hidden=true;$('g3').hidden=false;fxBurst();
+  });
+  $('enter').addEventListener('click',()=>{open();window.scrollTo({top:0});});
+})();
+
+/* Vue des réponses pour l'organisateur : adresse de la page suivie de #resultats */
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+const RECIPES={
+  "Margherita":{"Pâte":250,"Sauce tomate":80,"Mozzarella":125},
+  "Reine":{"Pâte":250,"Sauce tomate":80,"Mozzarella":100,"Jambon":60,"Champignons":60},
+  "4 fromages":{"Pâte":250,"Crème fraîche":60,"Mozzarella":60,"Chèvre":40,"Gorgonzola":30,"Emmental râpé":40}
+};
+const fmtG=g=>g>=1000?(g/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+" kg":g+" g";
+function tally(rows,key){const c={};rows.forEach(r=>{const v=r[key];(Array.isArray(v)?v:(v?[v]:[])).forEach(x=>{c[x]=(c[x]||0)+1;});});return c;}
+function renderResults(rows,body){
+  body.textContent='';
+  const yes=rows.filter(r=>r.presence==="Je viens"),maybe=rows.filter(r=>r.presence==="Peut-être"),no=rows.filter(r=>r.presence==="Je ne viens pas");
+  const att=rows.filter(r=>r.presence!=="Je ne viens pas");
+  const add=n=>body.append(n);
+  const h=t=>add(el('h3',null,t));
+  const bars=(counts,total)=>{
+    const w=el('div','bars');const ent=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+    if(!ent.length)w.append(el('p','small',"Pas encore de réponse."));
+    ent.forEach(([k,n])=>{const r=el('div','br');r.append(el('span',null,k),el('b',null,String(n)));const t=el('div','t');const i=document.createElement('i');i.style.width=Math.round(n/Math.max(total,1)*100)+'%';t.append(i);r.append(t);w.append(r);});
+    add(w);
+  };
+  const say=(key)=>{
+    const items=rows.filter(r=>r[key]&&String(r[key]).trim());
+    const w=el('div','say');
+    if(!items.length){w.append(el('p','small',"Rien pour l'instant."));}
+    else{const ul=el('ul');items.forEach(r=>{const li=el('li');li.append(el('b',null,r.nom+" : "),document.createTextNode(String(r[key])));ul.append(li);});w.append(ul);}
+    add(w);
+  };
+  /* Chiffres clés */
+  const tot=el('div','tot');
+  [[rows.length,"réponses"],[yes.length,"viennent"],[maybe.length,"peut-être"],[no.length,"ne viennent pas"],[att.filter(r=>r.nuit==="Je dors sur place").length,"dorment sur place"],[att.filter(r=>r.lendemain==="Je serai là au rebond").length,"au rebond"]].forEach(([n,l])=>{const d=el('div');d.append(el('b',null,String(n)),el('span',null,l));tot.append(d);});
+  add(tot);
+  /* Qui vient */
+  h("Qui vient ?");
+  const names=el('div','names');
+  [["Viennent",yes],["Peut-être",maybe],["Ne viennent pas",no]].forEach(([t,list])=>{const d=el('div');d.append(el('h4',null,t+" ("+list.length+")"));const ul=el('ul');list.forEach(r=>ul.append(el('li',null,r.nom)));if(!list.length)ul.append(el('li',null,"Personne"));d.append(ul);names.append(d);});
+  add(names);
+  add(el('p','small',"Les chiffres ci-dessous comptent les "+att.length+" personnes qui viennent ou hésitent."));
+  h("Arrivée");bars(tally(att,'arrivee'),att.length);
+  h("Couchage");bars(tally(att,'nuit'),att.length);
+  const mat=att.filter(r=>r.matelas).map(r=>r.nom);
+  add(el('p','small',"Apportent leur matelas ou sac de couchage : "+(mat.length?mat.join(", "):"personne pour l'instant")+"."));
+  h("Le rebond du lendemain");bars(tally(att,'lendemain'),att.length);
+  h("Menu : combien de convives par plat");bars(tally(att,'menu'),att.length);
+  h("Boissons");bars(tally(att,'boissons'),att.length);
+  h("Tireuse à bière");bars(tally(att,'tireuse'),att.length);
+  /* Pizzas et courses */
+  const pz=tally(att,'pizza');
+  h("Pizzas du rebond");bars(pz,att.length);
+  const totals={};Object.entries(pz).forEach(([p,n])=>{if(RECIPES[p])Object.entries(RECIPES[p]).forEach(([i,g])=>{totals[i]=(totals[i]||0)+g*n;});});
+  if(Object.keys(totals).length){
+    add(el('p','small',"Liste de courses pour ces pizzas (environ 30 cm chacune), prévois un peu de marge. Ceux qui ont coché « BLC, je mange tout » sont à répartir."));
+    const wrap=el('div','tablewrap');const t=document.createElement('table');t.className='narrow';
+    const hr=el('tr');["Ingrédient","À acheter"].forEach(x=>hr.append(el('th',null,x)));t.append(hr);
+    Object.entries(totals).forEach(([i,g])=>{const tr=el('tr');tr.append(el('td',null,i),el('td',null,fmtG(g)));t.append(tr);});
+    wrap.append(t);add(wrap);
+  }
+  h("Ce que chacun apporte");say('apport');
+  h("Allergies et régimes");say('regime');
+  h("Musiques obligatoires");say('musique');
+  h("Mots libres");say('comm');
+  /* Fiche de chaque personne */
+  h("Fiche de chaque personne");
+  const LAB=[["E-mail","mail"],["Présence","presence"],["Arrivée","arrivee"],["Nuit","nuit"],["Matelas","matelas"],["Rebond","lendemain"],["Pizza","pizza"],["Menu","menu"],["Allergies","regime"],["Boissons","boissons"],["Tireuse","tireuse"],["Apporte","apport"],["Musique","musique"],["Autre","comm"]];
+  const list=el('div','people');
+  rows.forEach(r=>{
+    const d=document.createElement('details');d.className='person';
+    d.append(el('summary',null,r.nom+(r.presence?" · "+r.presence:"")));
+    const dl=el('dl');
+    LAB.forEach(([l,k])=>{let v=r[k];if(v===true)v="Oui";if(Array.isArray(v))v=v.join(", ");if(!v||v===false)return;dl.append(el('dt',null,l),el('dd',null,String(v)));});
+    d.append(dl);list.append(d);
+  });
+  add(list);
+}
+async function showResults(){
+  const res=$('res');
+  res.classList.remove('on');return;
+  res.classList.add('on');
+  const note=$('res-note');note.textContent="Chargement.";
+  try{
+    const db=await withTimeout(window.claude?.use?.('db'),8000);
+    if(!db){note.textContent="Connecte-toi avec ton compte pour voir les réponses.";return;}
+    const snap=await db.collection('reponses').get();
+    const latest={};snap.docs.map(s=>s.data()).forEach(r=>{const k=slug(r.nom||'');if(!latest[k]||(r.at||'')>(latest[k].at||''))latest[k]=r;});
+    const rows=Object.values(latest).sort((a,b)=>(a.nom||'').localeCompare(b.nom||'','fr'));
+    note.textContent=rows.length?"Mis à jour à l'ouverture de la page.":"Aucune réponse pour l'instant.";
+    renderResults(rows,$('res-body'));
+  }catch(e){note.textContent="Impossible de lire les réponses avec ce compte. Ouvre la page avec le compte du propriétaire.";}
+}
+addEventListener('hashchange',showResults);showResults();
+</script>
+<script>
+/* Intro : feu d'artifice, compte à rebours jusqu'à minuit, bouton d'entrée */
+(function(){
+  const intro=document.getElementById('intro');
+  if(!intro||!intro.isConnected)return;
+  const root=document.documentElement;root.style.overflow='hidden';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv=document.getElementById('fw'),cx=cv.getContext('2d');
+  let W=0,H=0,rockets=[],sparks=[],raf=0,spawn=0,alive=true;
+  const COLS=['#f5d27a','#ffffff','#ff8fa3','#8fb8ff','#ffb347','#b9f6ca'];
+  function size(){const r=devicePixelRatio||1;W=intro.clientWidth;H=intro.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);cx.fillStyle='#080c1c';cx.fillRect(0,0,W,H);}
+  function launch(){rockets.push({x:W*(.12+Math.random()*.76),y:H+8,vx:(Math.random()-.5)*1.2,vy:-(8+Math.random()*3),ty:H*(.12+Math.random()*.38)});}
+  function boom(x,y){
+    const c1=COLS[Math.floor(Math.random()*COLS.length)],c2=COLS[Math.floor(Math.random()*COLS.length)];
+    const n=70+Math.floor(Math.random()*50);
+    for(let i=0;i<n;i++){const a=Math.random()*6.283,s=Math.random()*5.2+.8;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,d:.011+Math.random()*.012,c:Math.random()<.6?c1:c2});}
+  }
+  function frame(t){
+    if(!alive)return;
+    cx.globalCompositeOperation='source-over';cx.fillStyle='rgba(8,12,28,.2)';cx.fillRect(0,0,W,H);
+    cx.globalCompositeOperation='lighter';
+    if(t>spawn){launch();spawn=t+500+Math.random()*700;}
+    rockets=rockets.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy*=.992;cx.globalAlpha=1;cx.fillStyle='#fff3c4';cx.fillRect(r.x-1,r.y,2,6);if(r.y<=r.ty){boom(r.x,r.y);return false;}return true;});
+    sparks=sparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.life-=p.d;if(p.life<=0)return false;cx.globalAlpha=p.life;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,2.4,2.4);return true;});
+    cx.globalAlpha=1;
+    raf=requestAnimationFrame(frame);
+  }
+  if(!reduce){size();addEventListener('resize',size);raf=requestAnimationFrame(frame);}
+  const target=new Date(2027,0,1,0,0,0).getTime();
+  const set=(id,v)=>{document.getElementById(id).textContent=v;},pad=n=>String(n).padStart(2,'0');
+  function tick(){const s=Math.floor(Math.max(0,target-Date.now())/1000);set('cd-d',Math.floor(s/86400));set('cd-h',pad(Math.floor(s%86400/3600)));set('cd-m',pad(Math.floor(s%3600/60)));set('cd-s',pad(s%60));}
+  const iv=setInterval(tick,1000);tick();
+  const go=document.getElementById('intro-go');
+  go.addEventListener('click',()=>{
+    go.disabled=true;
+    if(!reduce){for(let i=0;i<7;i++)setTimeout(()=>boom(W*(.1+Math.random()*.8),H*(.12+Math.random()*.4)),i*110);}
+    setTimeout(()=>{
+      intro.classList.add('out');
+      setTimeout(()=>{alive=false;cancelAnimationFrame(raf);clearInterval(iv);intro.remove();root.style.overflow='';window.scrollTo(0,0);if(window.__enterGate)window.__enterGate();},620);
+    },reduce?0:900);
+  });
+  go.focus({preventScroll:true});
+})();
+</script>
+</body>
+</html>
